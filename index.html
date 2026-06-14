@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Budget Calculator</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+        margin:0;
+    }
+    .container{
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 0 15px rgba(0,0,0,0.1);
+        width:400px;
+    }
+    h2{
+        text-align:center;
+        color:#333;
+    }
+    input,select,button{
+        width:100%;
+        padding:10px;
+        margin-top:10px;
+        border:1px solid #ccc;
+        border-radius:6px;
+        box-sizing:border-box;
+    }
+    button{
+        background:#4CAF50;
+        color:white;
+        border:none;
+        cursor:pointer;
+    }
+    button:hover{
+        background:#45a049;
+    }
+    .result{
+        margin-top:20px;
+        padding:15px;
+        background:#f9f9f9;
+        border-radius:8px;
+    }
+    .custom{
+        display:none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>💰 Salary Budget Calculator</h2>
+
+    <label>Monthly Salary (₹)</label>
+    <input type="number" id="salary" placeholder="Enter salary">
+
+    <label>Budget Rule</label>
+    <select id="rule" onchange="toggleCustom()">
+        <option value="50-30-20">50 / 30 / 20</option>
+        <option value="60-20-20">60 / 20 / 20</option>
+        <option value="70-20-10">70 / 20 / 10</option>
+        <option value="custom">Custom Rule</option>
+    </select>
+
+    <div class="custom" id="customBox">
+        <input type="number" id="need" placeholder="Needs %">
+        <input type="number" id="want" placeholder="Wants %">
+        <input type="number" id="save" placeholder="Savings %">
+    </div>
+
+    <button onclick="calculateBudget()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function toggleCustom(){
+    let rule=document.getElementById("rule").value;
+    document.getElementById("customBox").style.display =
+        rule==="custom" ? "block" : "none";
+}
+
+function calculateBudget(){
+    let salary=parseFloat(document.getElementById("salary").value);
+
+    if(!salary || salary<=0){
+        alert("Please enter a valid salary.");
+        return;
+    }
+
+    let needs,wants,savings;
+    let rule=document.getElementById("rule").value;
+
+    if(rule==="50-30-20"){
+        needs=50; wants=30; savings=20;
+    }
+    else if(rule==="60-20-20"){
+        needs=60; wants=20; savings=20;
+    }
+    else if(rule==="70-20-10"){
+        needs=70; wants=20; savings=10;
+    }
+    else{
+        needs=parseFloat(document.getElementById("need").value);
+        wants=parseFloat(document.getElementById("want").value);
+        savings=parseFloat(document.getElementById("save").value);
+
+        if(needs+wants+savings!==100){
+            alert("Custom percentages must total 100%");
+            return;
+        }
+    }
+
+    let needAmt=(salary*needs/100).toFixed(2);
+    let wantAmt=(salary*wants/100).toFixed(2);
+    let saveAmt=(salary*savings/100).toFixed(2);
+
+    document.getElementById("result").innerHTML=`
+        <h3>Budget Breakdown</h3>
+        <p>🏠 Needs (${needs}%): ₹${needAmt}</p>
+        <p>🎮 Wants (${wants}%): ₹${wantAmt}</p>
+        <p>💎 Savings (${savings}%): ₹${saveAmt}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
